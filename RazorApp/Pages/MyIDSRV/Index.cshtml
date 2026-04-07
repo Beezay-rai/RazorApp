@@ -1,0 +1,27 @@
+@page
+@model Frontend.Pages.MyIDSRV.Index
+
+@functions
+{
+    public void LogOut()
+    {
+        Console.WriteLine("Test");
+    }
+    
+}
+
+@foreach (var identity in User.Identities)
+{
+    <h4>Authentication Type: @identity.AuthenticationType</h4>
+    <ul>
+        @foreach (var claim in identity.Claims)
+        {
+            <li>@claim.Type: @claim.Value</li>
+        }
+    </ul>
+}
+
+
+<form method="post">
+    <button type="submit" class="btn btn-outline-danger">Log Out</button>
+</form>

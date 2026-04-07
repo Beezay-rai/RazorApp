@@ -1,0 +1,62 @@
+﻿@page
+@model ErrorModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Error";
+}
+
+<style>
+    .error-container {
+        text-align: center;
+        margin-top: 8%;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .error-code {
+        font-size: 8rem;
+        font-weight: bold;
+        color: #dc3545;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    .error-message {
+        font-size: 1.5rem;
+        margin: 20px 0;
+        color: #555;
+    }
+    .error-request {
+        font-size: 0.9rem;
+        color: #888;
+    }
+    .btn-home {
+        margin-top: 30px;
+        padding: 10px 25px;
+        font-size: 1rem;
+    }
+    .error-container h3 {
+        margin-top: 40px;
+        color: #666;
+    }
+</style>
+
+<div class="error-container">
+    <div class="error-code">😞 500</div>
+    <div class="error-message">Oops! Something went wrong.</div>
+
+    @if (Model.ShowRequestId)
+    {
+        <div class="error-request">
+            <strong>Request ID:</strong> <code>@Model.RequestId</code>
+        </div>
+    }
+
+    <p class="text-muted">
+        We couldn’t process your request. Try going back to the homepage or contact support if the issue persists.
+    </p>
+
+    <a class="btn btn-danger btn-home" asp-page="/Index">Go Back Home</a>
+
+    <h3>Development Mode</h3>
+    <p class="text-muted">
+        Enable <strong>Development</strong> environment to see detailed error info.<br />
+        Remember, do not enable this in production as it may expose sensitive data.
+    </p>
+</div>

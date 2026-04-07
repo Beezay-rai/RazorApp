@@ -1,0 +1,121 @@
+﻿@page
+@model  Frontend.Pages.SignalRHubs.StockListModel
+@{
+}
+
+<div class="container">
+    <h4> My Stock List Live Table</h4>
+    <button type="button" onclick="fetchStockList()">Get Stock Data</button>
+    <button type="button" onclick="callAjax()">Call Ajax</button>
+    <table class="table table-striped table-dark">
+        <thead>
+            <tr>
+                <th>SN</th>
+                <th>Name</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody id="stockBody">
+
+        </tbody>
+    </table>
+
+</div>
+
+
+
+@section Scripts {
+    <script>
+        // var connection = new signalR.HubConnectionBuilder()
+        //     .withUrl("https://localhost:7065/stockHub", {
+        //         headers: {
+        //             "Authorization": "Basic QmlqYXk6cGFzc3dvcmQ="
+        //         }
+        //     })
+        //     .build(); 
+            var connection = new signalR.HubConnectionBuilder()
+            .withUrl("https://localhost:7245/stockHub", {
+                headers: {
+                    "Authorization": "Basic QmlqYXk6cGFzc3dvcmQ="
+                }
+            })
+            .build();
+       
+
+        $(document).ready(function () {
+
+            connection.on("GetAllStock", function (data) {
+                debugger;
+                console.log("Received stock data:", data);
+                $("#stockBody").empty();
+
+                data.forEach((stock, index) => {
+                    $("#stockBody").append(`
+                                <tr>
+                                    <td>${index + 1}</td>
+                                    <td>${stock.name}</td>
+                                    <td>${stock.price}</td>
+                                </tr>
+                            `);
+                });
+            });
+
+            connection.on("UpdateStock", function (data) {
+                debugger;
+                console.log("Received stock update:", data);
+                $("#stockBody tr").each(function () {
+                    var row = $(this);
+                    var stockName = row.find("td:nth-child(2)").text();
+
+                    if (stockName === data.name) {
+                        row.find("td:nth-child(3)").text(data.price);
+                    }
+                });
+            });
+
+            connection.start().then(() => {
+                console.log("Connection established. Fetching stock list...");
+                fetchStockList();
+            }).catch(err => {
+                console.error("Error establishing connection:", err.toString());
+                $("#stockBody").append("<tr><td colspan='3'>Error occurred while connecting</td></tr>");
+            });
+        });
+
+        function callAjax()
+        {
+            $.ajax({
+                url: "https://onepoint.io:7113/weatherforecast",
+                type:"POST",
+                contentType: "application/json",  
+                data: JSON.stringify( "Hello" ),
+                headers: {
+                    "My-First-Header": "first value"
+                },
+                success:function(data){
+                    alert("Success !");
+                    console.log(data,"Sucess Data");
+                },
+                error:function(err)
+                {
+                    console.log(err,"Error :");
+
+                    alert("error");
+
+                }
+            })
+
+        }
+
+        function fetchStockList() {
+            console.log("Invoking GetAllStocks...");
+            connection.invoke("GetAllStocks").catch(err => {
+                console.error("Error invoking GetAllStocks:", err.toString());
+            });
+        }
+
+
+     
+
+    </script>
+}

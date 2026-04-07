@@ -1,0 +1,33 @@
+﻿@page
+@model Frontend.Pages.MyTcp.IndexModel
+@{
+    ViewData["Title"] = "TCP Client";
+}
+
+<div class="container mt-4">
+    <h2>TCP Client Interface</h2>
+
+    <div class="mb-3">
+        <form method="post" asp-page-handler="Connect" class="d-inline">
+            <button type="submit" class="btn btn-primary">Connect</button>
+        </form>
+
+        <form method="post" asp-page-handler="Disconnect" class="d-inline ms-2">
+            <button type="submit" class="btn btn-danger">Disconnect</button>
+        </form>
+    </div>
+
+    <form method="post" asp-page-handler="SendMessage" class="mb-3">
+        <div class="input-group">
+            @Html.TextBoxFor(x => x.Message, new { @class = "form-control", placeholder = "Enter message..." })
+            <button type="submit" class="btn btn-success">Send</button>
+        </div>
+    </form>
+
+    @if (!string.IsNullOrEmpty(Model.StatusMessage))
+    {
+        <div class="alert alert-info mt-3">
+            @Model.StatusMessage
+        </div>
+    }
+</div>

@@ -1,0 +1,102 @@
+﻿@page
+
+@model Frontend.Pages.SignalRHubs.ChatHubModel
+@{
+}
+
+<div class="row">
+    <!-- Sidebar -->
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header text-center">
+                <strong>Active Users</strong>
+            </div>
+            <ul class="list-group list-group-flush" id="userList">
+                @*       <li class="list-group-item">User 1</li>
+                    <li class="list-group-item">User 2</li>
+                    <li class="list-group-item">User 3</li>
+                    <li class="list-group-item">User 4</li> *@
+            </ul>
+        </div>
+    </div>
+
+    <!-- Chat Section -->
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header text-center">
+                <strong>ChatHub</strong>
+            </div>
+            <div class="card-body" style="height: 400px; overflow-y: auto;">
+                <!-- Chat Messages -->
+                <div class="d-flex flex-column">
+                    <div class="mb-3">
+                        <span class="badge bg-primary">User 1:</span>
+                        <span class="ms-2">Hello, how are you?</span>
+                    </div>
+                    <div class="mb-3">
+                        <span class="badge bg-secondary">You:</span>
+                        <span class="ms-2">I'm good, thanks! And you?</span>
+                    </div>
+                    <div class="mb-3">
+                        <span class="badge bg-primary">User 1:</span>
+                        <span class="ms-2">Doing great!</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <form class="d-flex">
+                    <input type="text" class="form-control me-2" id="message" placeholder="Type your message..." />
+                    <button type="button" class="btn btn-primary" onclick="sendMessage()">Send</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header text-center">
+                <strong>UnActive Users</strong>
+            </div>
+            <ul class="list-group list-group-flush" id="unactiveUsers">
+                <li class="list-group-item">User 1</li>
+                <li class="list-group-item">User 2</li>
+                <li class="list-group-item">User 3</li>
+                <li class="list-group-item">User 4</li>
+            </ul>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        
+        let connection =null;
+        function loginUser() {
+            var username =$("#username").val();
+            var password =$("#password").val();
+
+            var authValue = btoa( username +":"+password);
+               connection = new signalR.HubConnectionBuilder().withUrl("https://localhost:7065/chathub", {
+            headers: {
+                "Authorization": "Basic "+authValue
+            }
+            }).build();
+
+            connection.start().catch(err => console.error(err.toString()));
+
+                connection.on("ReceiveMessage", function (data) {
+                $("#userList").append(`<li class="list-group-item"> ${data}</li>`)
+
+            });
+
+        }
+
+    
+
+
+        function sendMessage() {
+                var message = $("#message").val();
+                connection.invoke("SendMessage", message).catch(err => console.error(err.toString()));
+                $("#message").val("")
+            }
+    </script>
+}

@@ -1,0 +1,42 @@
+﻿@page
+@inject IConfiguration config
+@model Frontend.Pages.WebSocket.ConnectModel
+@{
+    var api_gateway_url = config.GetSection("API_GATEWAY_URL").Value.ToString();
+}
+<h2>WebSocket Connect Endpoint</h2>
+<div class="row">
+    <div class="col-md-6">
+        <input class="form-control" id="message"/>
+        <button type="button" onclick="startConnection()" class="btn btn-success">Start</button>
+        <button type="button" onclick="sendMessage()" class="btn btn-primary">Send</button>
+    </div>
+    <div class="col-md-6">
+        <ul class="control-label" id="discussion">
+        </ul>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const socket = new WebSocket("ws://localhost:5175/connect"); // or 'wss://' for secure
+        function startConnection() {
+            // const socket = new WebSocket('@api_gateway_url'+'/proxy/connect'); // or 'wss://' for secure
+
+        }
+
+        function sendMessage() {
+            socket.send($("#message").val());
+        }
+        socket.onmessage = function (event) {
+            $("#discussion").append("<li>" + event.data + "</li>");
+        }
+
+       
+       
+    </script>
+}

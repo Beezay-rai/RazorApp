@@ -1,0 +1,46 @@
+@page
+@model Frontend.Pages.ApiGateway.Route.Index
+
+
+<div class="card">
+    <div class="card-body">
+        <form id="clusterForm" class="p-3 border rounded">
+            <div class="mb-3">
+                <label for="clusterId" class="form-label">Cluster ID</label>
+                <input type="text" class="form-control" id="clusterId" name="clusterId" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">HTTP Methods</label>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="methods" value="GET" id="methodGet">
+                    <label class="form-check-label" for="methodGet">GET</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="methods" value="POST" id="methodPost">
+                    <label class="form-check-label" for="methodPost">POST</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="methods" value="PUT" id="methodPut">
+                    <label class="form-check-label" for="methodPut">PUT</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="methods" value="PATCH" id="methodPatch">
+                    <label class="form-check-label" for="methodPatch">PATCH</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="methods" value="DELETE" id="methodDelete">
+                    <label class="form-check-label" for="methodDelete">DELETE</label>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="path" class="form-label">Path</label>
+                <input type="text" class="form-control" id="path" name="path" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+        
+    </div>
+</div>

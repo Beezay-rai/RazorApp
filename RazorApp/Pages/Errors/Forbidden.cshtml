@@ -1,0 +1,11 @@
+@page
+@model Frontend.Pages.Errors.Forbidden
+
+
+<div class="d-flex flex-column align-items-center justify-content-center vh-100 text-center">
+    <h1 class="display-1 fw-bold text-warning">403</h1>
+    <p class="lead">You don’t have permission to view this page.</p>
+    <a asp-page="/Account/Login" class="btn btn-warning mt-3">
+        <i class="bi bi-box-arrow-in-right"></i> Login
+    </a>
+</div>

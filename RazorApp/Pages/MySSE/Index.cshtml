@@ -1,0 +1,51 @@
+﻿@page
+@model Frontend.Pages.MySSE.IndexModel
+@{
+}
+
+
+
+<h2>Server-Sent Events</h2>
+
+<ul id="messages">
+
+</ul>
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <h3>Custom Events</h3>
+            <p>These events are sent from the server with a custom event type.</p>
+        </div>
+        <div class="col-md-12">
+            <ul id="customEvents">
+                <!-- Custom events will be appended here -->
+            </ul>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+        const evtSource = new EventSource("http://localhost:5196/sse/counter");
+
+        evtSource.addEventListener("message", function (event) 
+        {
+            console.log("Default message:", event.data);
+            const li = document.createElement("li");
+            li.textContent = event.data;
+            document.getElementById("messages").appendChild(li);
+        });
+
+        evtSource.addEventListener("customEvent", function (event)
+        {
+            const li = document.createElement("li");
+            li.textContent = event.data;
+            document.getElementById("customEvents").appendChild(li);
+        });
+                evtSource.addEventListener("end", function(event) {
+            console.log("Stream ended by server");
+            evtSource.close();
+        });
+    </script>
+}

@@ -1,0 +1,73 @@
+@page
+@model Frontend.Pages.Configure.User.Create
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-5">
+                    <h3 class="mb-4 text-center text-primary">
+                        <i class="bi bi-person-plus-fill"></i> Create New User
+                    </h3>
+                    
+                    <form method="post" class="row g-4">
+                        <!-- First Name -->
+                        <div class="col-md-6">
+                            <label asp-for="Model.firstName" class="form-label fw-bold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                <input asp-for="Model.firstName" class="form-control"/>
+                            </div>
+                            <span asp-validation-for="Model.firstName" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Last Name -->
+                        <div class="col-md-6">
+                            <label asp-for="Model.lastName" class="form-label fw-bold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                <input asp-for="Model.lastName" class="form-control"/>
+                            </div>
+                            <span asp-validation-for="Model.lastName" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="col-md-6">
+                            <label asp-for="Model.email" class="form-label fw-bold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                <input asp-for="Model.email" class="form-control"/>
+                            </div>
+                            <span asp-validation-for="Model.email" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="col-md-6">
+                            <label asp-for="Model.phoneNumber" class="form-label fw-bold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                                <input asp-for="Model.phoneNumber" class="form-control"/>
+                            </div>
+                            <span asp-validation-for="Model.phoneNumber" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Active Switch -->
+                        <div class="col-12">
+                            <div class="form-check form-switch">
+                                <input asp-for="Model.active" class="form-check-input"/>
+                                <label asp-for="Model.active" class="form-check-label fw-bold"></label>
+                            </div>
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-success w-100 rounded-pill shadow-sm">
+                                <i class="bi bi-person-plus-fill"></i> Create User
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

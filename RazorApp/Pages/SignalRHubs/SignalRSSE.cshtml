@@ -1,0 +1,35 @@
+﻿@page
+
+@model Frontend.Pages.SignalRHubs.SignalRSSEModel
+@{
+}
+
+
+
+
+<h2>SignalRHub Server-Sent Events</h2>
+
+<ul id="messages">
+
+</ul>
+
+
+@section Scripts {
+    <script>
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("https://localhost:7065/sse-hub", {
+                transport: signalR.HttpTransportType.ServerSentEvents
+            })
+        .build();
+
+        connection.on("ReceiveTime", (time) => {
+                      const li = document.createElement("li");
+            li.textContent = time;
+            document.getElementById("messages").appendChild(li);
+        });
+
+        connection.start()
+            .then(() => connection.invoke("SendServerTime"))
+            .catch(err => console.error("SSE Error:", err));
+    </script>
+}

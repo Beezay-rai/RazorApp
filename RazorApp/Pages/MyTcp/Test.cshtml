@@ -1,0 +1,23 @@
+﻿@page
+@model Frontend.Pages.MyTcp.TestModel
+@{
+}
+@* <form method="post" asp-page-handler="Connect" class="d-inline">
+    <button type="submit" class="btn btn-primary">Connect</button>
+</form> *@
+<form method="post" asp-page-handler="SendMessage" class="mb-3">
+    <div class="input-group">
+        @Html.TextBoxFor(x => x.Message, new { @class = "form-control", placeholder = "Enter message..." })
+        <button type="submit" class="btn btn-success">Send</button>
+    </div>
+</form>
+
+<form method="post" asp-page-handler="SendToClient2" class="mb-3">
+    <div class="input-group">
+        @Html.TextBoxFor(x => x.Message2, new { @class = "form-control", placeholder = "Enter message2..." })
+        <button type="submit" class="btn btn-success">Send</button>
+    </div>
+</form>
+<form method="post" asp-page-handler="DisconnectClient2" class="d-inline ms-2">
+    <button type="submit" class="btn btn-danger">Disconnect Client 2 </button>
+</form>

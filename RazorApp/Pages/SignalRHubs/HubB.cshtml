@@ -1,0 +1,59 @@
+﻿@page
+@model Frontend.Pages.SignalRHubs.HubBModel
+
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">From Hub B</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+<div class="container">
+    @*     <div class="col-md-6">
+    <input class="form-control" id="conn" />
+    <button type="button" onclick="sendMessage()" class="btn btn-sm btn-success">Start</button>
+    <button type="button"  class="btn btn-sm  btn-danger">Close</button>
+    </div> *@
+    <div class="row">
+        <div class="col-md-6">
+            <input class="form-control" id="message" />
+            <button type="button" onclick="sendMessage()" class="btn btn-primary">Send</button>
+        </div>
+        <div class="col-md-6">
+            <ul class="control-label" id="discussion">
+            </ul>
+        </div>
+    </div>
+
+
+</div>
+
+
+@section Scripts{
+    <script>
+
+        var connection = new signalR.HubConnectionBuilder().withUrl("https://localhost:7245/hubB", {
+            headers: {
+                "Authorization": "Basic QmlqYXk6cGFzc3dvcmQ="
+            }
+        }).build();
+  
+
+
+        connection.start().catch(err => console.error(err.toString()));
+
+        connection.on("ReceiveMessage", function (data) {
+            var messageList = document.getElementById("discussion");
+            var newMessage = document.createElement("li");
+            newMessage.textContent = data;
+            messageList.appendChild(newMessage);
+        });
+
+        function sendMessage() {
+            var message = document.getElementById("message").value;
+            connection.invoke("SendMessage", message).catch(err => console.error(err.toString()));
+        }
+    </script>
+}
+

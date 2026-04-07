@@ -1,0 +1,75 @@
+@page
+@model Frontend.Pages.Configure.FormBuilder.Index
+
+<link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet"/>
+
+<div class="container-md">
+    <div id="editor" style="height: 300px;"></div>
+    <button id="addInputBtn" type="button" class="btn btn-primary mt-2">Insert Inline Input</button>
+    <button type="submit" class="btn btn-success"> Submit</button>
+
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+
+    <style>
+        .inline-input-blot {
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .inline-input-blot input {
+            width: 80px;
+            padding: 2px 4px;
+            font-size: 0.9rem;
+            border: 1px solid #ccc;
+        }
+    </style>
+
+    <script>
+        const Embed = Quill.import('blots/embed');
+
+        class InlineInputBlot extends Embed {
+            static create(value) {
+                const node = super.create();
+                node.setAttribute('contenteditable', false);
+
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.value = value || '';
+                input.placeholder = '...';
+                input.style.width = '80px';
+                input.style.padding = '2px 4px';
+                input.style.margin = '0 3px';
+                input.style.fontSize = '0.9rem';
+                input.style.border = '1px solid #ccc';
+
+                node.appendChild(input);
+                return node;
+            }
+
+            static value(node) {
+                return node.querySelector('input').value;
+            }
+        }
+
+        InlineInputBlot.blotName = 'inlineinput';
+        InlineInputBlot.tagName = 'span';
+        InlineInputBlot.className = 'inline-input-blot';
+
+        Quill.register(InlineInputBlot);
+
+        const quill = new Quill('#editor', {
+            theme: 'snow'
+        });
+
+        document.getElementById('addInputBtn').addEventListener('click', () => {
+            const range = quill.getSelection(true);
+            if (range) {
+                quill.insertEmbed(range.index, 'inlineinput', '');
+                quill.setSelection(range.index + 1);
+            }
+        });
+    </script>
+}
